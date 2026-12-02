@@ -1,0 +1,22 @@
+{
+  "name": "scholi-gs-library",
+  "version": "2.5.0",
+  "private": true,
+  "type": "module",
+  "description": "Scholi - GS Library Learning Resource Center chatbot",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  },
+  "scripts": {
+    "build:kb": "cd build && python3 build_kb.py",
+    "test": "esbuild netlify/functions/scholi.mjs --bundle --format=esm --platform=node --outfile=tests/scholi.bundle.mjs && node tests/fn.test.mjs && node tests/audit.test.mjs && node tests/repo.test.mjs && node tests/retrieval.test.mjs && node tests/catalog.test.mjs && node tests/live-api.test.mjs && node tests/research.test.mjs",
+    "build:catalog": "cd build && python3 build_catalog.py ../catalog_source/masterfile.xlsx",
+    "build:html": "node browser/build.mjs && python3 browser/assemble.py scholi-chatbot.html",
+    "test:live": "cd live-chat && npm install --silent && node test.mjs",
+    "build:vercel": "node scripts/build-vercel.mjs",
+    "dev": "node scripts/dev-server.mjs"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules
+live-chat
+tests
+browser
+build
+catalog_source
+/database
+docs
+*.zip
